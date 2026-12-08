@@ -90,7 +90,7 @@ pub struct Line {
     pub readings: u64,
     /// Credit held when the report was made, whole bits.
     pub bits: u64,
-    /// A physical source's last whole window, bits a reading in Q16 as measured (credited at half).
+    /// A physical source's last whole window, bits a reading in Q16 as measured (credited at a quarter).
     pub measured_q16: u32,
 }
 
@@ -315,12 +315,12 @@ mod tests {
         }
         // The first window is not credited.
         let per_q16 = (bits_of(&p, s) << 16) / (WINDOW as u64 * (windows - 1));
-        assert!(per_q16 > 2 << 16, "{per_q16}");
-        assert!(per_q16 < 4 << 16, "{per_q16}");
+        assert!(per_q16 > 1 << 16, "{per_q16}");
+        assert!(per_q16 < 2 << 16, "{per_q16}");
     }
 
     #[test]
-    fn noise_in_one_bit_earns_under_half_a_bit() {
+    fn noise_in_one_bit_earns_under_a_quarter_of_a_bit() {
         let mut p = Pool::new("test");
         let s = p.physical("one bit", "a");
         let mut n = Noise(0xD1B5_4A32_D192_ED03);
@@ -330,7 +330,22 @@ mod tests {
         }
         let per_q16 = (bits_of(&p, s) << 16) / (WINDOW as u64 * (windows - 1));
         assert!(per_q16 > 0);
-        assert!(per_q16 < 1 << 15, "{per_q16}");
+        assert!(per_q16 < 1 << 14, "{per_q16}");
+    }
+
+    #[test]
+    fn a_lopsided_source_is_never_credited_over_what_a_reading_holds() {
+        // A bit that is 1 nine times in ten holds -log2(0.9) = 0.152 bits a reading, 9961 in Q16.
+        // Its difference is 0 only 82 times in a hundred, which alone would measure near twice that: the quartering keeps the credit under what is there.
+        let mut p = Pool::new("test");
+        let s = p.physical("lopsided", "a");
+        let mut n = Noise(0x0123_4567_89AB_CDEF);
+        let windows = 64u64;
+        for _ in 0..WINDOW as u64 * windows {
+            p.sample(s, (n.next() % 10 != 0) as u64);
+        }
+        let per_q16 = (bits_of(&p, s) << 16) / (WINDOW as u64 * (windows - 1));
+        assert!(per_q16 < 9961, "{per_q16}");
     }
 
     #[test]

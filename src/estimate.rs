@@ -6,7 +6,9 @@
 //! - the most common symbol of the window (a line that barely moves is mostly one symbol);
 //! - the symbol seen some fixed number of readings ago, for every distance up to `LAGS` (mains hum in a microphone, a sensor's own filter, any short period).
 //! The better guess's hits, raised by three standard deviations so a lucky window is not over-credited, give the chance p of guessing a reading, and the window is worth -log2(p) bits a reading.
-//! That is then halved (`DERATE_LOG2`): the two guesses are the cheap ones, not every one an attacker has.
+//! A quarter of that is credited (`DERATE_LOG2`), for two reasons, a half each.
+//! - The symbol is a difference, and a difference of two readings can look up to twice as hard to guess as a reading is: for readings drawn alike and apart, the chance two are equal is at least the square of the commonest reading's chance, so the difference's measure is at most twice the reading's, and half of it is never over.
+//! - The two guesses are the cheap ones, not every one an attacker has.
 //! All integer arithmetic, bits in Q16.
 
 /// Readings a window: 2^10.
@@ -14,8 +16,8 @@ pub const WINDOW_LOG2: u32 = 10;
 pub const WINDOW: usize = 1 << WINDOW_LOG2;
 /// The distances back the repeat guess tries: 2^6.
 pub const LAGS: usize = 1 << 6;
-/// What is measured is halved before it is credited.
-pub const DERATE_LOG2: u32 = 1;
+/// A quarter of what is measured is credited.
+pub const DERATE_LOG2: u32 = 2;
 
 pub struct Estimator {
     prev: u64,
@@ -30,7 +32,7 @@ pub struct Estimator {
     at: usize,
     /// The first window only fills the history and is never credited.
     warm: bool,
-    /// The last whole window's worth, bits a reading in Q16, before the halving.
+    /// The last whole window's worth, bits a reading in Q16, before the quartering.
     pub last_q16: u32,
     /// The last whole window was one symbol thruout: a dead line.
     pub stuck: bool,

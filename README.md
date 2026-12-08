@@ -20,7 +20,7 @@ If that generator hands back zeros, or the same bytes on every device of a model
 
 A reading's symbol is the low byte of its difference from the reading before.
 Readings are judged 2^10 at a time by the two guesses an observer makes first: the window's most common symbol, and the symbol seen a fixed distance back, for every distance up to 2^6.
-The better guess's hits, raised three deviations, give the chance of guessing a reading; the window is worth -log2 of that a reading, and half of it is credited.
+The better guess's hits, raised three deviations, give the chance of guessing a reading; the window is worth -log2 of that a reading, and a quarter of it is credited: a half because a difference of two readings can measure up to twice what a reading holds, a half because the guesses are the cheap ones.
 The first window of a source is never credited.
 
 ## Use
