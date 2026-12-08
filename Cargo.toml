@@ -14,6 +14,8 @@ default = ["os"]
 os = ["dep:getrandom"]
 # BLAKE3 in Rust alone, with none of its C or assembly: for a kernel or any build with no C compiler for its target.
 pure = ["blake3/pure"]
+# Android's sensors that need no permission, thru the NDK's C interface (src/android.rs); compiled only for target_os = "android".
+android = []
 
 [dependencies]
 blake3 = { version = "1", default-features = false }

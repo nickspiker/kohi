@@ -47,7 +47,9 @@ let report = loop {
 ## Status
 
 Version 0.0.0: the core (`no_std`, the pool, the measure, the rule, the report), the processor's counter on aarch64 and x86_64, and the platform's generator.
-Not yet: sensors on any platform, the record as a VSF document, an audit of the measure against real sources.
+Android (the `android` feature, `src/android.rs`): every sensor an application reads with no permission, each axis a source, thru the NDK's C sensor interface at 200 Hz.
+It has compiled and linked against the NDK (r25c, API 26) and has never run on a device: no source of it has been measured.
+Not yet: sensors on any other platform, the record as a VSF document, an audit of the measure against real sources.
 Nothing here has been reviewed by anyone but its authors. Do not rest a key on it yet.
 
 ## License
