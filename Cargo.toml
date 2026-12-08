@@ -12,6 +12,8 @@ categories = ["cryptography", "no-std"]
 default = ["os"]
 # The platform's own generator as one source among the others (never the only one a key rests on).
 os = ["dep:getrandom"]
+# BLAKE3 in Rust alone, with none of its C or assembly: for a kernel or any build with no C compiler for its target.
+pure = ["blake3/pure"]
 
 [dependencies]
 blake3 = { version = "1", default-features = false }
