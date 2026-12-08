@@ -1,5 +1,7 @@
 # kohi
 
+![kohi](kohi.jpeg)
+
 > *kohi*: Māori. "to gather, to collect."
 
 Randomness gathered from every source a device has, none trusted alone.

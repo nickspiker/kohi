@@ -7,6 +7,7 @@ license = "MIT OR Apache-2.0"
 repository = "https://github.com/nickspiker/kohi"
 keywords = ["entropy", "random", "rng", "no_std"]
 categories = ["cryptography", "no-std"]
+exclude = ["kohi.jpeg"]
 
 [features]
 default = ["os"]
