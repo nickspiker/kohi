@@ -8,6 +8,35 @@ Every other way of getting random bytes takes the platform's generator as the tr
 If that generator hands back zeros, or the same bytes on every device of a model, nothing notices: every key is valid, and every key is known.
 `kohi` is what you call before you trust the platform's generator, as `nunc` is what you call before you trust the system clock.
 
+## Why every egg
+
+A key is exactly as hard to guess as the randomness it was drawn from, whatever the mathematics on top of it.
+A protocol can combine eight key exchanges from four families of mathematics so that an attacker must break all eight, and if every one of the eight keys came out of the same generator, there is one thing to break.
+
+That one thing has broken, more than once, and each time nothing noticed:
+
+- **Debian, 2006 to 2008.** A patch to OpenSSL left the process number as the only input. Every key made on Debian and Ubuntu for two years was one of about 32,768 per kind. Every one of them worked.
+- **Android, 2013.** The platform's generator was not seeded properly in some applications. Bitcoin wallets signed with repeated values and were emptied.
+- **Routers and embedded devices, 2012.** A survey of the internet's public keys found tens of thousands that shared a prime factor with another device's, because they were made at first power-on, before the device had gathered anything.
+- **Dual_EC_DRBG.** A generator that was a published standard, withdrawn after its constants were shown to allow a back door for whoever chose them.
+
+None of these was a failure of cryptography. Each was one source, trusted alone, that was worth less than it claimed.
+
+Mixed thru a hash, sources only add: the result is at least as hard to guess as the best one of them, so a dead or a hostile source takes nothing away.
+Each further source is a different thing that has to fail at the same moment: another vendor, another chip, another piece of physics.
+The platform's generator, the processor's own, a counter's jitter, an accelerometer's noise floor and a second crystal's drift do not share a bug, and nobody ships a back door in all of them.
+
+## Why every platform
+
+A conversation has two ends, and its secret is drawn at both.
+A careful key at one end does not protect a session whose other half came out of a dead generator, so the weakest platform anyone uses sets the floor for everyone who talks to them.
+
+And the platforms that get the least attention are where generators are worst: the cheap device, the first boot, the virtual machine cloned from one image, the operating system whose internals nobody outside can read.
+A library that is careful on one platform and falls back to "whatever the system gives" on the rest has moved the single egg, not removed it.
+
+So `kohi` takes whatever each platform has, counts only what it can measure, and says in its report what a draw rested on.
+On a platform with little to gather, the report says that too.
+
 ## How it works
 
 - **Everything is mixed.** Every reading of every source goes into one BLAKE3 state. A source worth nothing costs nothing in a hash, so nothing is left out.
