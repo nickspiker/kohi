@@ -1,0 +1,18 @@
+[package]
+name = "kohi"
+version = "0.0.0"
+edition = "2021"
+description = "Randomness gathered from every source a device has, none trusted alone"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/nickspiker/kohi"
+keywords = ["entropy", "random", "rng", "no_std"]
+categories = ["cryptography", "no-std"]
+
+[features]
+default = ["os"]
+# The platform's own generator as one source among the others (never the only one a key rests on).
+os = ["dep:getrandom"]
+
+[dependencies]
+blake3 = { version = "1", default-features = false }
+getrandom = { version = "0.2", optional = true }
