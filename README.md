@@ -82,12 +82,12 @@ let report = loop {
 - `android`: Android's sensors that need no permission (`kohi::android`), compiled only for `target_os = "android"`.
 
 ```toml
-kohi = { version = "0.0.0", default-features = false, features = ["pure"] }
+kohi = { version = "0.0.1", default-features = false, features = ["pure"] }
 ```
 
 ## Status
 
-Version 0.0.0: the core (`no_std`, the pool, the measure, the rule, the report), the processor's counter on aarch64 and x86_64, and the platform's generator.
+Version 0.0.1: the core (`no_std`, the pool, the measure, the rule, the report), the processor's counter on aarch64 and x86_64, and the platform's generator.
 Android (the `android` feature, `src/android.rs`): every sensor an application reads with no permission, each axis a source, thru the NDK's C sensor interface at 200 Hz.
 It has compiled and linked against the NDK (r25c, API 26) and has never run on a device: no source of it has been measured.
 Not yet: sensors on any other platform, the record as a VSF document, an audit of the measure against real sources.
