@@ -75,6 +75,16 @@ let report = loop {
 
 `draw` is for keys that live long and waits for the rule. `fast` is for what cannot wait (a nonce, a salt) and answers from a pool that has met a rule once.
 
+## Features
+
+- `os` (default): the platform's own generator as one source among the others (`kohi::os`), thru `getrandom`. Without it the crate names no platform.
+- `pure`: BLAKE3 in Rust alone, with none of its C or assembly, for a kernel or any build with no C compiler for its target.
+- `android`: Android's sensors that need no permission (`kohi::android`), compiled only for `target_os = "android"`.
+
+```toml
+kohi = { version = "0.0.0", default-features = false, features = ["pure"] }
+```
+
 ## Status
 
 Version 0.0.0: the core (`no_std`, the pool, the measure, the rule, the report), the processor's counter on aarch64 and x86_64, and the platform's generator.
